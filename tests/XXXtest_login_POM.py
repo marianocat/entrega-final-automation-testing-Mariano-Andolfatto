@@ -27,4 +27,4 @@ def test_login_fallido(driver):
     # Validar que el mensaje de error sea el esperado
     assert login_page.esta_error_visible(), "El mensaje de error no es visible."
     assert login_page.obtener_mensaje_error() == "Epic sadface: Username and password do not match any user in this service", f"Mensaje incorrecto: {login_page.obtener_mensaje_error()}"
-    assert login_page.obtener_url_actual() == login_page._URI_LOGIN, f"El URL cambio cuando no se esperaba. {login_page.driver.current_url}"
+    assert login_page.obtener_url_actual() == login_page._URL_LOGIN, f"El URL cambio cuando no se esperaba. {login_page.driver.current_url}"

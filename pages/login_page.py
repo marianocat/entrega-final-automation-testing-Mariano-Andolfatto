@@ -4,7 +4,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 class LoginPage:
 
-    _URI_LOGIN = "https://www.saucedemo.com/"
+    _URL_LOGIN = "https://www.saucedemo.com/"
 
     _USER_INPUT = (By.ID, "user-name")
     _PASS_INPUT = (By.ID, "password")
@@ -14,7 +14,7 @@ class LoginPage:
     def __init__(self, driver):
         self.driver = driver
         self.wait = WebDriverWait(self.driver, 10)
-        self.driver.get(self._URI_LOGIN)
+        self.abrir()  # Cargar la página de login al inicializar la clase
 
     def obtener_titulo_solapa(self) -> str:
         """Obtiene el título de la solapa de login."""
@@ -24,10 +24,9 @@ class LoginPage:
         """Obtiene la URL actual del navegador."""
         return self.driver.current_url
 
-    # 4. MÉTODOS DE NAVEGACIÓN Y ACCIÓN 
     def abrir(self): 
         """Carga la URL de login en el navegador.""" 
-        self.driver.get(self.URL) 
+        self.driver.get(self._URL_LOGIN) 
         return self 
     
     def completar_usuario(self, usuario: str): 

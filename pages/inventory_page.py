@@ -37,6 +37,15 @@ class InventoryPage:
         primer_boton.click() 
         return self 
 
+    def agregar_por_nombre(self, nombre_producto): 
+        """Añade un producto específico al carrito.""" 
+        for producto in self.products: 
+            if nombre_producto in producto.text: 
+                boton_agregar = self.wait.until(EC.element_to_be_clickable(self._ADD_BUTTONS))
+                boton_agregar.click() 
+                return self 
+        raise ValueError(f"Producto no encontrado: {nombre_producto}") 
+
     def quitar_primer_producto(self): 
         """Quita el primer producto del carrito.""" 
         remove_button = self.wait.until(EC.visibility_of_all_elements_located(self._REMOVE_BUTTONS))[0] 

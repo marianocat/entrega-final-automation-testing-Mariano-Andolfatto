@@ -1,0 +1,32 @@
+[
+    {
+        "nombre": "Sauce Labs Backpack",
+        "descripcion": "carry.allTheThings() with the sleek, streamlined Sly Pack that melds uncompromising style with unequaled laptop and tablet protection.",
+        "precio": "$29.99"
+    },
+    {
+        "nombre": "Sauce Labs Bike Light",
+        "descripcion": "A red light isn't the desired state in testing but it sure helps when riding your bike at night. Water-resistant with 3 lighting modes, 1 AAA battery included.",
+        "precio": "$9.99"
+    },
+    {
+        "nombre": "Sauce Labs Bolt T-Shirt",
+        "descripcion": "Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Apparel, 100% ringspun combed cotton, heather gray with red bolt.",
+        "precio": "$15.99"
+    },
+    {
+        "nombre": "Sauce Labs Fleece Jacket",
+        "descripcion": "It's not every day that you come across a midweight quarter-zip fleece jacket capable of handling everything from a relaxing day outdoors to a busy day at the office.",
+        "precio": "$49.99"
+    },
+    {
+        "nombre": "Sauce Labs Onesie",
+        "descripcion": "Rib snap infant onesie for the junior automation engineer in development. Reinforced 3-snap bottom closure, two-needle hemmed sleeved and bottom won't unravel.",
+        "precio": "$7.99"
+    },
+    {
+        "nombre": "Test.allTheThings() T-Shirt (Red)",
+        "descripcion": "This classic Sauce Labs t-shirt is perfect to wear when cozying up to your keyboard to automate a few tests. Super-soft and comfy ringspun combed cotton.",
+        "precio": "$15.99"
+    }
+]

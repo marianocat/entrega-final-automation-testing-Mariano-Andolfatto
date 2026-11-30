@@ -60,3 +60,14 @@ def pytest_configure(config):
     fecha_hora = datetime.now().strftime("%Y%m%d_%H_%M_%S")
     nombre = f"reports/{fecha_hora}_reporte.html"
     config.option.htmlpath = str(config.rootpath / nombre)
+
+############################
+
+@pytest.fixture
+def base_url():
+    return "https://reqres.in/api"
+
+@pytest.fixture
+def headers():
+    return { "x-api-key": "reqres_39a886a194cc400fa29d8e4064b14ff8"}
+
