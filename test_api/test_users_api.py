@@ -2,9 +2,10 @@ import requests
 import pytest
 
 @pytest.mark.api
-def test_obtener_usuario(base_url, headers):
+def test_obtener_usuario(base_url, headers, request):
     url = base_url+"/users/7"
     response = requests.get(url, headers=headers)
+    request.node.page_url = url
 
     #nivel 1: validar codigo de estado
     assert response.status_code == 200, f"Error: {response.status_code} - {response.text}"
@@ -30,14 +31,17 @@ def test_obtener_usuario(base_url, headers):
     assert response.elapsed.total_seconds() < 2, f"Error: {response.elapsed.total_seconds()} - Tiempo de respuesta mayor a 2 segundo"
 
 @pytest.mark.api
-def test_create_user(base_url, headers): 
+def test_create_user(base_url, headers, request): 
     url = base_url+"/users"
+    request.node.page_url = url #guardo la URL en el reporte
+
     payload = {
         "email":"PepeGarcia@mail.com",
         "first_name":"Pepe",
         "last_name":"Garcia"
     }
     response = requests.post(url, json=payload, headers=headers) 
+
 
     new_user = response.json() 
     
@@ -58,10 +62,12 @@ def test_create_user(base_url, headers):
     assert response.elapsed.total_seconds() < 2, f"Error: {response.elapsed.total_seconds()} - Tiempo de respuesta mayor a 2 segundo"
 
 @pytest.mark.api
-def test_delete_user(base_url, headers):
+def test_delete_user(base_url, headers, request):
     url = base_url+"/users/7"
-    response = requests.delete(url, headers=headers)
+    request.node.page_url = url #guardo la URL en el reporte
 
+    response = requests.delete(url, headers=headers)
+    
     #nivel 1: validar codigo de estado
     assert response.status_code == 204, f"Error: {response.status_code} - {response.text}"
     #nivel 2: validar tipo de contenido

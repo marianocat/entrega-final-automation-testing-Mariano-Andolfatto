@@ -1,8 +1,13 @@
 from datetime import datetime
+import re
+from uuid import uuid4
 import pytest
+# from pytest_html import report
+import pytest_html
 from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
 import requests
+
 
 @pytest.fixture(scope="function")
 def driver():
@@ -61,6 +66,58 @@ def pytest_configure(config):
     fecha_hora = datetime.now().strftime("%Y%m%d_%H_%M_%S")
     nombre = f"reports/{fecha_hora}_reporte.html"
     config.option.htmlpath = str(config.rootpath / nombre)
+
+@pytest.hookimpl
+def pytest_html_report_title(report):
+    report.title = "TalentoLab – Resumen de ejecución"
+
+@pytest.hookimpl
+def pytest_html_results_summary(prefix, summary, postfix):
+    prefix.append("<p>Suite UI + API completa</p>") 
+
+@pytest.hookimpl
+def pytest_html_results_table_header(cells):
+    """Añade una columna 'URL' justo después de 'Test ID'."""
+    cells.insert(2, "<th>URL</th>")
+
+@pytest.hookimpl
+def pytest_html_results_table_row(report, cells):
+    """Rellena la columna con la URL almacenada en el atributo
+    'page_url' venga de api o de driver."""
+    cells.insert(2, f"<td>{getattr(report, 'page_url', '-')}</td>")
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    report.description = str(item.function.__doc__)
+
+    if report.when == "call" and report.outcome == "failed": #detecto el fallo
+        # Captura de pantalla para los tests de UI.
+        driver = item.funcargs.get("driver")
+        if driver is not None:
+            #item.config.rootpath es un objeto pathlib.Path y funciona aunque ejecute desde otra carpeta
+            carpeta = item.config.rootpath / "reports" / "screenshots"
+            carpeta.mkdir(parents=True, exist_ok=True)
+            nombre_test = re.sub(r"[^A-Za-z0-9_-]", "_", item.originalname or item.name)[:60] #El item.name tenia caracteres no validos para nombre de archivo.
+            #Como voy a embeber laimagen, mejor dejo que se pisen porque cada version queda dentro del html como base64
+            #archivo = carpeta / f"{nombre_test}_{uuid4().hex}.png" #Le pongo un identificador unico.
+            archivo = carpeta / f"{nombre_test}.png"
+
+            driver.save_screenshot(str(archivo))
+            extras = getattr(report, "extras", [])
+            #Si uso el metodo driver.get_screenshot_as_base64() no tengo que guardar el archivo. no necesito convertir a base64 a mano.
+            extras.append(pytest_html.extras.png(driver.get_screenshot_as_base64()))
+            report.extras = extras
+
+    # URL guardada por un test de API.
+    report.page_url = getattr(item, "page_url", "-")
+
+    # URL del navegador para los tests de UI.
+    if report.when in ("setup", "call"):
+        driver = item.funcargs.get("driver")
+        if driver is not None:
+            report.page_url = driver.current_url
 
 ############################
 

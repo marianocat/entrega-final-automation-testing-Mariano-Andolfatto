@@ -12,7 +12,7 @@ def leer_csv(ruta):
     with open(ruta, mode='r', newline='', encoding='utf-8') as archivo_csv:
         lector = csv.DictReader(archivo_csv)
         for fila in lector:
-            datos.append(fila)
+            datos.append((fila["usuario"], fila["clave"], fila["resultado"]))
     return datos
 
 def leer_json(ruta):

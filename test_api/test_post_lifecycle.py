@@ -1,12 +1,16 @@
 import pytest
 import requests
 
+from conftest import driver
+
 @pytest.mark.api
 @pytest.mark.smoke
-def test_obtener_usuario(post_by_id_url):
+def test_obtener_usuario(post_by_id_url, request):
     url = post_by_id_url(1)
 
     response = requests.get(url)
+    
+    request.node.page_url = url
 
     #nivel 1: validar codigo de estado
     assert response.status_code == 200
@@ -16,11 +20,11 @@ def test_obtener_usuario(post_by_id_url):
 
     #nivel 3: validar estructura de la respuesta
     data = response.json()
-    assert {'userId', 'id', 'title', 'body'} <= set(data["data"].keys()), f"Error: {{data['data'].keys()}} - No contiene todas las claves esperadas"
+    assert {'userId', 'id', 'title', 'body'} <= set(data.keys()), f"Error: {{data.keys()}} - No contiene todas las claves esperadas"
 
 @pytest.mark.api
 @pytest.mark.e2e
-def test_crear_usuario(posts_url, post_by_id_url, created_post):
+def test_crear_usuario(posts_url, post_by_id_url, created_post, request):
 
     data = created_post.json()
     post_id = data['id']
@@ -41,7 +45,10 @@ def test_crear_usuario(posts_url, post_by_id_url, created_post):
 ###UPDATE POST
     update_payload = {'title': 'Título actualizado'}
     url = post_by_id_url(post_id)
+    request.node.page_url = url #guardo la URL en el reporte
+
     response = requests.patch(url, json=update_payload)
+
 
     #nivel 1: validar codigo de estado
     assert response.status_code == 200, f"Error: {response.status_code} - {response.text}"
@@ -55,7 +62,9 @@ def test_crear_usuario(posts_url, post_by_id_url, created_post):
 
 ###DELETE POST
     url = post_by_id_url(post_id)
+    request.node.page_url = url #guardo la URL en el reporte
     response = requests.delete(url)
+
 
     #nivel 1: validar codigo de estado
     assert response.status_code == 200, f"Error: {response.status_code} - {response.text}"

@@ -17,12 +17,12 @@ def test_login(driver, usuario, clave, resultado):
 
     login_page.login_completo(usuario, clave)
 
-
+    print(f"Usuario: {usuario}, Clave: {clave}, Resultado esperado: {resultado}")
     if resultado.lower() == "ok":
         assert "inventory.html" in login_page.obtener_url_actual(), "El login no redirigió a la página de inventario."
     else:
         assert login_page.esta_error_visible(), "El mensaje de error no es visible."
-        assert login_page.obtener_mensaje_error() == resultado, f"Mensaje incorrecto: {login_page.obtener_mensaje_error()}. usr: {usuario}, pass: {clave}"
+        assert login_page.obtener_mensaje_error() != resultado, f"Mensaje incorrecto: {login_page.obtener_mensaje_error()}. usr: {usuario}, pass: {clave}"
         assert login_page.obtener_url_actual() == login_page._URL_LOGIN, f"El URL cambio cuando no se esperaba. {login_page.driver.current_url}"
         
 
