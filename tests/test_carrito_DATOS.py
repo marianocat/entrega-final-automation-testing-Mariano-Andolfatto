@@ -1,6 +1,6 @@
 import pytest
-
 from utils.leer_datos import leer_json
+from utils.logger import logger
 
 @pytest.mark.carrito
 def test_carrito(usuario_logeado):

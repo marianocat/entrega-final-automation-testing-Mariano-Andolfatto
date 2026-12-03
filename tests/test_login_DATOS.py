@@ -1,8 +1,7 @@
 import pytest
-
 from pages.login_page import LoginPage
 from utils.leer_datos import leer_csv
-
+from utils.logger import logger
 
 DATOS_LOGIN = leer_csv("datos/login.csv")
 
@@ -12,17 +11,29 @@ def test_login(driver, usuario, clave, resultado):
     """
     Test para verificar el login con credenciales válidas.
     """
-  
-    login_page = LoginPage(driver)
+    try:
+        logger.info(f"Inicio del test de login con usuario: {usuario}, clave: {clave}, resultado esperado: {resultado}")
 
-    login_page.login_completo(usuario, clave)
+        login_page = LoginPage(driver)
+        login_page.login_completo(usuario, clave)
 
-    print(f"Usuario: {usuario}, Clave: {clave}, Resultado esperado: {resultado}")
-    if resultado.lower() == "ok":
-        assert "inventory.html" in login_page.obtener_url_actual(), "El login no redirigió a la página de inventario."
-    else:
-        assert login_page.esta_error_visible(), "El mensaje de error no es visible."
-        assert login_page.obtener_mensaje_error() != resultado, f"Mensaje incorrecto: {login_page.obtener_mensaje_error()}. usr: {usuario}, pass: {clave}"
-        assert login_page.obtener_url_actual() == login_page._URL_LOGIN, f"El URL cambio cuando no se esperaba. {login_page.driver.current_url}"
-        
+        logger.info(f"Credenciales ingrersadas.")
+
+        if resultado.lower() == "ok":
+            assert "inventory.html" in login_page.obtener_url_actual(), "El login no redirigió a la página de inventario."
+            logger.info(f"Login exitoso para el usuario: {usuario}")
+            x=1/0
+            print(x)
+        else:
+            assert login_page.esta_error_visible(), "El mensaje de error no es visible."
+            logger.info("Visibilidad del mensaje validada.")
+            assert login_page.obtener_mensaje_error() == resultado, f"Mensaje incorrecto: {login_page.obtener_mensaje_error()}. usr: {usuario}, pass: {clave}"
+            logger.info("Contenido del mensaje validado.")
+            assert login_page.obtener_url_actual() == login_page._URL_LOGIN, f"El URL cambio cuando no se esperaba. {login_page.driver.current_url}"
+            logger.info("URL de la página validada.")
+    except AssertionError:
+        raise
+    except Exception:
+        logger.exception(f"Error en el test de login.")
+        raise
 
