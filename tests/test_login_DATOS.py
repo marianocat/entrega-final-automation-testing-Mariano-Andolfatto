@@ -22,8 +22,6 @@ def test_login(driver, usuario, clave, resultado):
         if resultado.lower() == "ok":
             assert "inventory.html" in login_page.obtener_url_actual(), "El login no redirigió a la página de inventario."
             logger.info(f"Login exitoso para el usuario: {usuario}")
-            x=1/0
-            print(x)
         else:
             assert login_page.esta_error_visible(), "El mensaje de error no es visible."
             logger.info("Visibilidad del mensaje validada.")
@@ -31,7 +29,7 @@ def test_login(driver, usuario, clave, resultado):
             logger.info("Contenido del mensaje validado.")
             assert login_page.obtener_url_actual() == login_page._URL_LOGIN, f"El URL cambio cuando no se esperaba. {login_page.driver.current_url}"
             logger.info("URL de la página validada.")
-    except AssertionError:
+    except AssertionError: #esto es para no loguear las fallas de los asserts como errores inesperados de la prueba. (estos igual los agarra pytest)
         raise
     except Exception:
         logger.exception(f"Error en el test de login.")
