@@ -1,5 +1,6 @@
 import pytest
 from utils.logger import logger
+import pytest_check as check
 
 @pytest.mark.carrito
 def test_carrito_Fixture(inv3Prods):

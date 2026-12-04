@@ -1,6 +1,7 @@
 import pytest
 from utils.leer_datos import leer_json
 from utils.logger import logger
+import pytest_check as check
 
 @pytest.mark.carrito
 def test_carrito_JASON(usuario_logeado):
@@ -26,19 +27,19 @@ def test_carrito_JASON(usuario_logeado):
         cart_page = inventory_page.ir_al_carrito()
 
         logger.info(f"Verificando la URL de la página de carrito.")
-        assert "cart.html" in cart_page.obtener_url(), "La URL de la página de carrito no es la esperada."
+        check.is_true("cart.html" in cart_page.obtener_url(), "La URL de la página de carrito no es la esperada.")
 
         logger.info(f"Verificando el título de la página de carrito.")
-        assert cart_page.obtener_titulo().upper() == "YOUR CART", "El título de la página de carrito no es el esperado."
+        check.equal(cart_page.obtener_titulo().upper(), "YOUR CART", "El título de la página de carrito no es el esperado.")
 
         logger.info(f"Verificando el número de productos en el carrito.")
-        assert cart_page.obtener_numero_productos() == 3, "El número de productos en el carrito no es el esperado."
+        check.equal(cart_page.obtener_numero_productos(), 3, "El número de productos en el carrito no es el esperado.")
 
         logger.info(f"Eliminando primer producto con el metodo cart_page.quitar_primer_producto.")
         cart_page.quitar_primer_producto()
 
         logger.info(f"Verificando el número de productos en el carrito despues de eliminar uno.")
-        assert cart_page.obtener_numero_productos() == 2, "El número de productos en el carrito no es el esperado despues de eliminar uno."
+        check.equal(cart_page.obtener_numero_productos(), 2, "El número de productos en el carrito no es el esperado despues de eliminar uno.")
 
     except AssertionError: #esto es para no loguear las fallas de los asserts como errores inesperados de la prueba. (estos igual los agarra pytest)
         raise
