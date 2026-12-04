@@ -3,3 +3,4 @@ pytest-html==4.2.0
 requests==2.34.2
 selenium==4.50.0
 pytest-check==3.2.0
+pytest-rerunfailures==16.7
