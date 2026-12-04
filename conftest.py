@@ -154,4 +154,8 @@ def created_post(posts_url):
     response = requests.post(posts_url, json=payload)
 
     assert response.status_code == 201, f"Error en created_post: {response.status_code} - {response.text}"
-    return response
+    
+    yield response
+#Me aseguro de que no quede el post creado en el servidor despues de la prueba. Esto es importante para no ensuciar el entorno de pruebas.
+    request = requests.delete(f"{posts_url}/{response.json()['id']}")
+

@@ -3,7 +3,9 @@ from pages.login_page import LoginPage
 from utils.leer_datos import leer_csv
 from utils.logger import logger
 
+logger.info("Inicio del test de login con datos parametrizados desde CSV.")
 DATOS_LOGIN = leer_csv("datos/login.csv")
+logger.info(f"Datos de login cargados desde CSV. {len(DATOS_LOGIN)} casos cargados.")
 
 @pytest.mark.login
 @pytest.mark.parametrize("usuario, clave, resultado", DATOS_LOGIN)
@@ -32,6 +34,6 @@ def test_login(driver, usuario, clave, resultado):
     except AssertionError: #esto es para no loguear las fallas de los asserts como errores inesperados de la prueba. (estos igual los agarra pytest)
         raise
     except Exception:
-        logger.exception(f"Error en el test de login.")
+        logger.exception(f"Error en el test de login desde datos csv.")
         raise
 
