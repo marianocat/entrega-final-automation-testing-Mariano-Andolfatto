@@ -20,9 +20,9 @@ def test_carrito_Fixture(inv3Prods):
         cart_page = inv3Prods.ir_al_carrito()
         logger.info("Navegación al carrito realizada.")
 
-        assert "cart.html" in cart_page.obtener_url(), "La URL de la página de carrito no es la esperada."
-        assert cart_page.obtener_titulo().upper() == "YOUR CART", "El título de la página de carrito no es el esperado."
-        assert cart_page.obtener_numero_productos() == 3, "El número de productos en el carrito no es el esperado."
+        check.is_true("cart.html" in cart_page.obtener_url(), "La URL de la página de carrito no es la esperada.")
+        check.equal(cart_page.obtener_titulo().upper(), "YOUR CART", "El título de la página de carrito no es el esperado.")
+        check.equal(cart_page.obtener_numero_productos(), 3, "El número de productos en el carrito no es el esperado.")
 
         logger.info("Eliminando primer producto con el metodo cart_page.quitar_primer_producto.")
         cart_page.quitar_primer_producto()
