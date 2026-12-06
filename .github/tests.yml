@@ -3,7 +3,7 @@ name: Tests automatizados
 on:
   push:
     branches:
-      - feature/BDD
+      - main
 
 jobs: 
   run-tests:
