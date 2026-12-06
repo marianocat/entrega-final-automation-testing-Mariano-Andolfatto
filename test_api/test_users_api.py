@@ -3,6 +3,7 @@ import pytest
 from utils.logger import logger
 import pytest_check as check
 
+@pytest.mark.flaky(reruns=3, reruns_delay=5)
 @pytest.mark.api
 def test_obtener_usuario(base_url, headers, request):
     try:

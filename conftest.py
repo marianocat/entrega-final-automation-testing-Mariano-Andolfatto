@@ -54,11 +54,17 @@ def inv3Prods(usuario_logeado):
 
     return InventoryPage(usuario_logeado)
 
+##REPORTE HTML###########################
+
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
     """Para evitar que se genere el reporte cuando se ejecuta pytest --collect-only
     Eso ocurre al hacer cambios en el IDE como modificar o eliminar archivos
     """
+    from utils.logger import logger
+
+    logger.disabled = config.option.collectonly
+
     if config.option.collectonly:
         config.option.htmlpath = None
         return
@@ -100,11 +106,7 @@ def pytest_runtest_makereport(item, call):
             carpeta = item.config.rootpath / "reports" / "screenshots"
             carpeta.mkdir(parents=True, exist_ok=True)
             nombre_test = re.sub(r"[^A-Za-z0-9_-]", "_", item.originalname or item.name)[:60] #El item.name tenia caracteres no validos para nombre de archivo.
-            #Como voy a embeber laimagen, mejor dejo que se pisen porque cada version queda dentro del html como base64
-            #archivo = carpeta / f"{nombre_test}_{uuid4().hex}.png" #Le pongo un identificador unico.
-            archivo = carpeta / f"{nombre_test}.png"
-
-            driver.save_screenshot(str(archivo))
+            
             extras = getattr(report, "extras", [])
             #Si uso el metodo driver.get_screenshot_as_base64() no tengo que guardar el archivo. no necesito convertir a base64 a mano.
             extras.append(pytest_html.extras.png(driver.get_screenshot_as_base64()))
@@ -119,7 +121,7 @@ def pytest_runtest_makereport(item, call):
         if driver is not None:
             report.page_url = driver.current_url
 
-############################
+##API REQRES##########################
 
 @pytest.fixture
 def base_url():
@@ -129,7 +131,7 @@ def base_url():
 def headers():
     return { "x-api-key": "reqres_39a886a194cc400fa29d8e4064b14ff8"}
 
-##############################
+##API JSONPlaceholder##########################
 
 BASE = 'https://jsonplaceholder.typicode.com' 
 
@@ -159,3 +161,4 @@ def created_post(posts_url):
 #Me aseguro de que no quede el post creado en el servidor despues de la prueba. Esto es importante para no ensuciar el entorno de pruebas.
     request = requests.delete(f"{posts_url}/{response.json()['id']}")
 
+################################
