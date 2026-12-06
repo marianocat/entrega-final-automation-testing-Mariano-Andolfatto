@@ -3,10 +3,10 @@ import csv
 
 def leer_csv(ruta):
     """
-    Lee un archivo CSV y devuelve su contenido como una lista de diccionarios.
+    Lee un archivo CSV y devuelve su contenido tuplas de 3 valores.
 
     :param ruta: Ruta al archivo CSV.
-    :return: Lista de diccionarios que representan las filas del archivo CSV.
+    :return: Lista de tuplas de 3 valores que representan las filas del archivo CSV.
     """
     datos = []
     with open(ruta, mode='r', newline='', encoding='utf-8') as archivo_csv:

@@ -1,6 +1,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from datetime import datetime
 
 class InventoryPage: 
     _TITLE = (By.CLASS_NAME, "title") 
@@ -11,6 +12,8 @@ class InventoryPage:
     _CART_LINK = (By.CLASS_NAME, "shopping_cart_link") 
     _MENU_BUTTON = (By.ID, "react-burger-menu-btn") 
     _LOGOUT_LINK = (By.ID, "logout_sidebar_link") 
+    _RESET_BUTTON = (By.ID, "reset_sidebar_link") 
+    _X_CERRAR_MENU = (By.ID, "react-burger-cross-btn")
 
     def __init__(self, driver):
         self.driver = driver 
@@ -66,6 +69,20 @@ class InventoryPage:
         # Importación lazy para evitar dependencias circulares 
         from pages.cart_page import CartPage 
         return CartPage(self.driver) 
+
+    def reset_status(self):    
+        self.wait.until(EC.element_to_be_clickable(self._MENU_BUTTON)).click() 
+        reset_button = self.wait.until( 
+            EC.element_to_be_clickable(self._RESET_BUTTON) 
+        ) 
+        reset_button.click() 
+        btncerrar = self.wait.until(EC.element_to_be_clickable(self._X_CERRAR_MENU))
+        btncerrar.click()
+        self.wait.until(
+            EC.invisibility_of_element_located(
+                (By.CSS_SELECTOR, ".bm-menu-wrap")
+            )
+        )
 
     def hacer_logout(self): 
         """Cierra la sesión del usuario.""" 
